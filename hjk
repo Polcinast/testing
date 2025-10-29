@@ -1,0 +1,101 @@
+```lua
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.ResetOnSpawn = false
+
+local blurBg = Instance.new("Frame", gui)
+blurBg.Size = UDim2.new(1,0,1,0)
+blurBg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+blurBg.BackgroundTransparency = 0.4
+
+local frame = Instance.new("Frame", blurBg)
+frame.Size = UDim2.new(0, 380, 0, 380)
+frame.Position = UDim2.new(0.5, -190, 0.5, -190)
+frame.BackgroundColor3 = Color3.fromRGB(23, 24, 35)
+frame.BorderSizePixel = 0
+frame.BackgroundTransparency = 0
+frame.ClipsDescendants = true
+
+local frameCorner = Instance.new("UICorner", frame)
+frameCorner.CornerRadius = UDim.new(0, 25)
+
+local vipCircle = Instance.new("Frame", frame)
+vipCircle.Size = UDim2.new(0, 80, 0, 80)
+vipCircle.Position = UDim2.new(0.5, -40, 0, 25)
+vipCircle.BackgroundColor3 = Color3.fromRGB(50, 100, 255)
+vipCircle.BorderSizePixel = 0
+
+local vipCorner = Instance.new("UICorner", vipCircle)
+vipCorner.CornerRadius = UDim.new(1, 0)
+
+local vipText = Instance.new("TextLabel", vipCircle)
+vipText.Size = UDim2.new(1, 0, 1, 0)
+vipText.BackgroundTransparency = 1
+vipText.Text = "VIP"
+vipText.Font = Enum.Font.GothamBold
+vipText.TextSize = 28
+vipText.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 120)
+title.BackgroundTransparency = 1
+title.Text = "VIP Server Required"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 24
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+local subtitle = Instance.new("TextLabel", frame)
+subtitle.Size = UDim2.new(1, -60, 0, 40)
+subtitle.Position = UDim2.new(0, 30, 0, 160)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "Please enter your VIP server link to continue"
+subtitle.Font = Enum.Font.Gotham
+subtitle.TextSize = 16
+subtitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+subtitle.TextWrapped = true
+
+local textbox = Instance.new("TextBox", frame)
+textbox.Size = UDim2.new(0.8, 0, 0, 45)
+textbox.Position = UDim2.new(0.1, 0, 0, 220)
+textbox.PlaceholderText = "Paste your VIP server link here..."
+textbox.Text = ""
+textbox.Font = Enum.Font.Gotham
+textbox.TextSize = 16
+textbox.BackgroundColor3 = Color3.fromRGB(35, 36, 55)
+textbox.TextColor3 = Color3.fromRGB(255, 255, 255)
+textbox.BorderSizePixel = 0
+
+local textCorner = Instance.new("UICorner", textbox)
+textCorner.CornerRadius = UDim.new(0, 10)
+
+local button = Instance.new("TextButton", frame)
+button.Size = UDim2.new(0.8, 0, 0, 50)
+button.Position = UDim2.new(0.1, 0, 0, 290)
+button.Text = "Continue"
+button.Font = Enum.Font.GothamBold
+button.TextSize = 18
+button.BackgroundColor3 = Color3.fromRGB(40, 50, 90)
+button.TextColor3 = Color3.fromRGB(180, 180, 180)
+button.AutoButtonColor = false
+button.BorderSizePixel = 0
+
+local btnCorner = Instance.new("UICorner", button)
+btnCorner.CornerRadius = UDim.new(0, 10)
+
+textbox:GetPropertyChangedSignal("Text"):Connect(function()
+	if textbox.Text ~= "" then
+		button.BackgroundColor3 = Color3.fromRGB(0, 102, 255)
+		button.TextColor3 = Color3.fromRGB(255, 255, 255)
+	else
+		button.BackgroundColor3 = Color3.fromRGB(40, 50, 90)
+		button.TextColor3 = Color3.fromRGB(180, 180, 180)
+	end
+end)
+
+button.MouseButton1Click:Connect(function()
+	if textbox.Text ~= "" then
+		gui:Destroy()
+	end
+end)
+```
